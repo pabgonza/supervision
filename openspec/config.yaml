@@ -1,0 +1,41 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: private fork of roboflow/supervision (origin pabgonza/supervision, upstream roboflow/supervision,
+  version 0.27.0, default branch `develop`). Computer vision library: detection, tracking, annotators,
+  pipeline framework (`supervision/pipeline/`) and video capture classes (`supervision/utils/capture.py`:
+  WebcamVideoCapture, FileVideoCapture, StreamCapture, Oak*Capture).
+  Main consumer of the fork: Ball Counter v2 firmware (Katta), which installs it with pip from
+  `git+https://github.com/pabgonza/supervision.git` (default branch HEAD) inside the detector Docker image;
+  a change here reaches the firmware only after a rebuild of the detector image. Production runs on
+  NVIDIA Jetson Orin NX (aarch64, OpenCV+FFmpeg RTSP) and dev on x86 PC.
+  Code and commits in English following upstream conventions (conventional commits, ruff check/format,
+  pre-commit); planning artifacts in Spanish. Tests: pytest under `test/` (mirror the package layout, e.g.
+  `test/utils/`); run everything with `conda run -n supervision_dev <command>`. Keep changes small and
+  upstreamable: no Ball Counter specific logic in the library.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
