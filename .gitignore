@@ -157,3 +157,4 @@ Desktop.ini
 # Custom
 pg_*
 /temp
+.claude/settings.local.json
